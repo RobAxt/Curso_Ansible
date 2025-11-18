@@ -1,0 +1,20 @@
+---
+- name: Instalar y arrancar nginx en ubuntu-target
+  hosts: targets
+  become: true
+
+  tasks:
+    - name: Actualizar cache de paquetes
+      apt:
+        update_cache: yes
+    # Equivale a hacer "sudo apt install nginx -y"
+    - name: Instalar nginx
+      apt:
+        name: nginx
+        state: present
+    # Equivale a hacer "sudo systemctl start nginx" y "sudo systemctl enable nginx"
+    - name: Asegurar que nginx esté habilitado y corriendo
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes

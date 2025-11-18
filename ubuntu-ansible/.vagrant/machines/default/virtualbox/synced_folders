@@ -1,0 +1,1 @@
+{"virtualbox":{"/home/vagrant/ansible":{"guestpath":"/home/vagrant/ansible","hostpath":"/home/raxt/DEVOPS_workspace/vagrant-lab/ubuntu-ansible/ansible","disabled":false,"__vagrantfile":true},"/vagrant":{"guestpath":"/vagrant","hostpath":"/home/raxt/DEVOPS_workspace/vagrant-lab/ubuntu-ansible","disabled":false,"__vagrantfile":true}}}

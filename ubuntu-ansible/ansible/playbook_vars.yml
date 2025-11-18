@@ -1,0 +1,19 @@
+---
+- name: Practicar variables en Ansible
+  hosts: targets
+  become: true
+
+  vars:
+    paquete_util: "htop"      # variable de playbook
+    archivo_demo: "/tmp/demo.txt"
+
+  tasks:
+    - name: Instalar paquete elegido
+      apt:
+        name: "{{ paquete_util }}"
+        state: present
+
+    - name: Crear archivo usando variable
+      copy:
+        content: "Este archivo lo creó Ansible con variable\n"
+        dest: "{{ archivo_demo }}"

@@ -1,0 +1,32 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure("2") do |config|
+  # Box oficial Ubuntu 22.04 LTS
+  config.vm.box = "ubuntu/jammy64"
+
+  # Nombre de la VM
+  config.vm.hostname = "ubuntu-ansible"
+
+  # Por defecto, Vagrant crea una red privada Nateada, por lo que crear otra red no es necesario.
+  # Red privada (host-only)
+  config.vm.network "private_network", virtualbox__intnet: "red-interna-1", ip: "192.168.56.1"
+  # Forwarding de puertos
+  #config.vm.network "forwarded_port", guest: 80, host: 8080
+  # Red Bridgeada
+  #config.vm.network "public_network", type: "dhcp", bridge: "wlo1"
+
+  # Carpeta ansible del host -> /home/vagrant/ansible en la VM
+  config.vm.synced_folder "./ansible", "/home/vagrant/ansible" 
+
+  # Recursos de la VM
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "ubuntu-ansible"
+    vb.memory = 2048
+    vb.cpus = 2
+  #  vb.customize ["modifyvm", :id, "--nic1", "none"] # Deshabilitar el adaptador de red 1
+  end
+
+  # Provisioning usando un script externo
+  config.vm.provision "shell", path: "provision.sh"
+end
