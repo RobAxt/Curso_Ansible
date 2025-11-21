@@ -1,0 +1,15 @@
+---
+# Variables de nginx
+mensaje_personalizado: "Esta es una página servida por nginx usando roles de Ansible (entorno dev)"
+
+# Puerto en el que escucha nginx
+nginx_listen_port: 8080
+
+# Variables de la app
+app_repo_url: "https://github.com/NicolasFrance01/UTN-BA-Practica1.git"
+
+# Dónde se clona el repo (código fuente)
+app_repo_checkout_dir: "/opt/utn-devops-app-repo"
+
+# Dónde se publica la app (debajo del docroot de nginx)
+app_public_root: "/var/www/html/utn-devops-app"

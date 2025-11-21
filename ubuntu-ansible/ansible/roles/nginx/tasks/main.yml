@@ -1,0 +1,29 @@
+---
+- name: Instalar nginx
+  ansible.builtin.apt:
+    name: "{{ nginx_service_name }}"
+    state: present
+
+- name: Configurar sitio por defecto de nginx
+  ansible.builtin.template:
+    src: default_site.conf.j2
+    dest: /etc/nginx/sites-available/default
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Recargar nginx
+
+- name: Copiar index.html personalizado
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/html/index.nginx-debian.html
+    owner: www-data
+    group: www-data
+    mode: '0644'
+  notify: Recargar nginx
+
+- name: Asegurar que nginx esté habilitado y corriendo
+  ansible.builtin.systemd:
+    name: "{{ nginx_service_name }}"
+    state: started
+    enabled: true

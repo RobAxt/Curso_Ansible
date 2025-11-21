@@ -1,0 +1,46 @@
+---
+- name: Instalar git para desplegar la aplicación
+  ansible.builtin.apt:
+    name: git
+    state: present
+  become: true
+
+- name: Crear directorio de checkout del repositorio
+  ansible.builtin.file:
+    path: "{{ app_repo_checkout_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Clonar o actualizar repositorio de la app
+  ansible.builtin.git:
+    repo: "{{ app_repo_url }}"
+    dest: "{{ app_repo_checkout_dir }}"
+    version: HEAD
+
+- name: Crear directorio público de la app (debajo de /var/www/html)
+  ansible.builtin.file:
+    path: "{{ app_public_root }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- name: Copiar archivos de la app al docroot de nginx
+  ansible.builtin.copy:
+    src: "{{ app_repo_checkout_dir }}/utn-devops-app/"
+    dest: "{{ app_public_root }}/"
+    owner: www-data
+    group: www-data
+    mode: '0755'
+    remote_src: true
+
+- name: Ajustar permisos recursivos en la app publicada
+  ansible.builtin.file:
+    path: "{{ app_public_root }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+    recurse: true

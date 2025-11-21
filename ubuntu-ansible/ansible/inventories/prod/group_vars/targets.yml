@@ -1,0 +1,10 @@
+---
+# PROD: más formal y puerto estándar
+
+mensaje_personalizado: "Esta es la versión PRODUCTIVA del sitio servida por nginx usando roles de Ansible"
+nginx_listen_port: 80
+
+app_repo_url: "https://github.com/NicolasFrance01/UTN-BA-Practica1.git"
+
+app_repo_checkout_dir: "/opt/utn-devops-app-repo"
+app_public_root: "/var/www/html/utn-devops-app"

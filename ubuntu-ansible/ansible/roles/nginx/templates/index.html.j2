@@ -1,0 +1,27 @@
+<h1>Hola desde Ansible (con roles)</h1>
+<p>Servidor: {{ inventory_hostname }}</p>
+<p>Mensaje: {{ mensaje_personalizado }}</p>
+{# Línea comentada para no romper la idempotencia:
+<p>Fecha y hora de creación: {{ ansible_date_time.date }} {{ ansible_date_time.time }}</p>
+<p>Dirección IP del servidor: {{ ansible_default_ipv4.address }}</p>
+<p>Sistema operativo: {{ ansible_distribution }} {{ ansible_distribution_version }}</p>
+<p>Arquitectura del sistema: {{ ansible_architecture }}</p>
+<p>Memoria total: {{ ansible_memtotal_mb }} MB</p>
+<p>Número de CPU: {{ ansible_processor_vcpus }}</p>
+<p>Versión de Ansible: {{ ansible_version.full }}</p>
+<p>Usuario actual: {{ ansible_user_id }}</p>
+<p>Directorio home del usuario: {{ ansible_env.HOME }}</p>
+<p>Zona horaria del servidor: {{ ansible_date_time.tz }}</p>
+<p>Uptime del sistema: {{ ansible_uptime_seconds }} segundos</p>
+<p>Hostname del servidor: {{ ansible_hostname }}</p>
+<p>Versión del kernel: {{ ansible_kernel }}</p>
+<p>Interfaz de red principal: {{ ansible_default_ipv4.interface }}</p>
+<p>Dirección MAC: {{ ansible_default_ipv4.macaddress }}</p>
+<p>Gateway predeterminado: {{ ansible_default_ipv4.gateway }}</p>
+<p>DNS configurados: {{ ansible_dns.nameservers | join(', ') }}</p>
+<p>Espacio en disco raíz: {{ ansible_mounts | selectattr('mount', 'equalto', '/') | map(attribute='size_total') | first | int // (1024*1024*1024) }} GB</p>
+<p>Espacio en disco libre: {{ ansible_mounts | selectattr('mount', 'equalto', '/') | map(attribute='size_available') | first | int // (1024*1024*1024) }} GB</p>
+#}
+<p>Revisar respuestas HTTP con curl:</p>
+<p> curl http://192.168.56.50:8080/ </p>
+<p> curl http://192.168.56.50:8080/utn-devops-app/ </p>

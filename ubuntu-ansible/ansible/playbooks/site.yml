@@ -1,0 +1,21 @@
+---
+- name: Configurar ubuntu-target con roles
+  hosts: targets
+  become: true
+
+  roles:
+    - role: common
+      tags:
+        - infra
+        - common
+
+    - role: nginx
+      tags:
+        - infra
+        - nginx
+        - web
+
+    - role: app
+      tags:
+        - app
+        - web
